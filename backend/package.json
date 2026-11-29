@@ -1,7 +1,7 @@
 {
   "name": "smk-link-backend",
   "version": "1.0.0",
-  "description": "Express API til SMK Link wayfinding",
+  "description": "Express-backend til SMK Guide",
   "main": "src/server.js",
   "scripts": {
     "dev": "nodemon src/server.js",

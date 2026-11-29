@@ -1,4 +1,70 @@
+/* ===== Fonte ===== */
+@font-face {
+  font-family: 'Hill SMK';
+  src: url('./assets/fonts/HillSMKNormal-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'Hill SMK';
+  src: url('./assets/fonts/HillSMKNormal-Italic.woff2') format('woff2');
+  font-weight: 400;
+  font-style: italic;
+}
+@font-face {
+  font-family: 'Hill SMK';
+  src: url('./assets/fonts/HillSMKNormal-DemiBold.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'Hill SMK';
+  src: url('./assets/fonts/HillSMKNormal-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+}
+
+/* ===== Fælles værdier – ret her, så ændres det overalt ===== */
+:root {
+  --font: 'Hill SMK', sans-serif;
+  --color-text: #000;
+  --color-background: #fff;
+}
+
+/* ===== Grundlæggende ===== */
+* {
+  box-sizing: border-box;
+}
+
 body {
   margin: 0;
-  font-family: sans-serif;
+  font-family: var(--font);
+  font-size: 18px;      /* lidt større tekst er lettere at læse for målgruppen */
+  line-height: 1.5;     /* luft mellem linjerne hjælper ordblinde */
+  color: var(--color-text);
+  background: var(--color-background);
+}
+
+/* ===== Overskrifter ===== */
+h1 {
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+h2 {
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+h3 {
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+/* ===== Indhold ===== */
+main {
+  padding: 0 20px;
 }

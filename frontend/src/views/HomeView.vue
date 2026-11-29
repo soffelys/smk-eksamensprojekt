@@ -1,7 +1,5 @@
 <template>
-  <section>
-    <h1>SMK Link</h1>
-  </section>
+  <section></section>
 </template>
 
 <script>
