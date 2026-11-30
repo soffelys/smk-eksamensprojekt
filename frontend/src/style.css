@@ -24,7 +24,13 @@
   font-style: normal;
 }
 
-/* Overskrift-font */
+/* Overskrift-font: Bold (700) til overskrifter, Black (900) til "Guide" i headeren */
+@font-face {
+  font-family: 'Hill SMK Condensed';
+  src: url('./assets/fonts/HillSMKCondensed-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+}
 @font-face {
   font-family: 'Hill SMK Condensed';
   src: url('./assets/fonts/HillSMKCondensed-Black.woff2') format('woff2');
@@ -50,6 +56,7 @@
   --color-pink: #ff8cc6;     /* SMK's lyserøde fra paletten */
   --color-red: #b3121f;      /* SMK's dybe røde fra paletten */
   --color-violet: #c200c2;   /* SMK's lilla-magenta fra paletten */
+  --color-navy: #3d3862;     /* SMK's mørke natblå fra paletten */
 }
 
 /* ===== Grundlæggende ===== */
@@ -71,7 +78,7 @@ h1,
 h2,
 h3 {
   font-family: var(--font-heading);
-  font-weight: 900;
+  font-weight: 700;
 }
 
 h1 {
@@ -80,7 +87,7 @@ h1 {
 }
 
 h2 {
-  font-size: 24px;
+  font-size: 26px; /* alle sektionsoverskrifter har samme størrelse */
   line-height: 1.2;
 }
 

@@ -4,14 +4,14 @@
     <div class="welcome" :style="{ backgroundImage: 'url(' + welcomeImage + ')' }">
       <div class="welcome-text">
         <h1>Velkommen til SMK</h1>
-        <p>Se museet, som du vil.</p>
+        <p>Oplev museet på din egen måde.</p>
       </div>
     </div>
 
     <!-- Scan QR: tekst til venstre, SMK-ramme med QR-ikon til højre, der går ud over kanten -->
     <div class="card card-scan">
       <h2>Scan et værk</h2>
-      <p>Læs om værket. Se hvor du er.</p>
+      <p>Læs om værket og se hvor du er.</p>
       <router-link to="/scan" class="button">Åbn scanner</router-link>
 
       <span class="scan-frame">
@@ -21,11 +21,16 @@
 
     <h2>Find rundt på SMK</h2>
 
-    <!-- Kort: tyk petroleum ramme. Hele boksen er et link -->
-    <router-link to="/kort" class="card card-map">
-      <img :src="mapIcon" alt="" class="card-icon" />
-      <h2>Kort over museet</h2>
-      <p>Find vej til rum og værker.</p>
+    <!-- Kort: kortbillede som baggrund, smal ramme til pynt til venstre, ikon og tekst til højre. Hele boksen er et link -->
+    <router-link to="/kort" class="card-map" :style="{ backgroundImage: mapBackground }">
+      <span class="map-frame"></span>
+      <div class="map-text">
+        <img :src="mapIcon" alt="" class="card-icon" />
+        <h2>Kort over museet</h2>
+        <p>Find vej til rum og værker.</p>
+        <!-- Ligner en knap. Det er en span, fordi hele boksen allerede er et link -->
+        <span class="button map-button">Åbn kort</span>
+      </div>
     </router-link>
 
     <!-- Søgefelt (virker ikke endnu) -->
@@ -37,11 +42,18 @@
 import qrIcon from '../assets/icons/qr-icon.svg'
 import mapIcon from '../assets/icons/map-icon.svg'
 import welcomeImage from '../assets/img/smk-baggrundsbillede-3.jpg'
+import mapImage from '../assets/img/map-placeholder.png' // midlertidigt billede, indtil kortet er lavet
 
 export default {
   name: 'HomeView',
   data() {
-    return { qrIcon, mapIcon, welcomeImage }
+    return { qrIcon, mapIcon, welcomeImage, mapImage }
+  },
+  computed: {
+    // Et mørkt, halvgennemsigtigt natblåt lag (SMK-farve) lægges over kortet, så teksten kan læses
+    mapBackground() {
+      return 'linear-gradient(rgba(61, 56, 98, 0.88), rgba(61, 56, 98, 0.88)), url(' + this.mapImage + ')'
+    },
   },
 }
 </script>
@@ -93,13 +105,14 @@ export default {
   text-decoration: none;
 }
 
-.card p {
+.card p,
+.map-text p {
   text-wrap: balance; /* fordeler teksten, så linjerne bliver omtrent lige lange */
 }
 
 .card-icon {
-  width: 56px;
-  height: 56px;
+  width: 40px;
+  height: 40px;
 }
 
 /* ===== Scan ===== */
@@ -111,14 +124,10 @@ export default {
   background: var(--color-lavender);
 }
 
-.card-scan h2 {
-  font-size: 32px;
-  line-height: 1.1;
-}
-
 .card-scan .button {
   width: auto;
-  padding: 10px 20px; /* mindre knap end standard */
+  padding: 10px 16px; /* mindre knap end standard */
+  font-size: 16px;    /* lidt mindre tekst – knappen er stadig 44px høj, så den er nem at trykke på */
   border: none;       /* ingen ramme – knappen er fyldt, så rammen fylder bare ekstra */
   background: var(--color-red); /* fyldt knap */
   color: #fff;                  /* hvid tekst på den røde baggrund */
@@ -130,25 +139,59 @@ export default {
   top: 50%;
   transform: translateY(-50%); /* placerer rammen lodret i midten af boksen */
   right: -20px;
-  width: 130px;
-  padding-right: 20px; /* de 20px uden for boksen – holder ikonet i midten af den del, der er inde i boksen */
+  width: calc(34% + 20px); /* 34% af boksen + de 20px ud til skærmkanten – bliver mindre på smalle skærme */
   height: 110px;
-  display: flex;
+  display: flex;           /* ikonet i midten af rammen */
   align-items: center;
   justify-content: center;
+  padding-right: 20px;     /* de 20px uden for boksen – holder ikonet i midten af den del, der er inde i boksen */
   border: 5px solid var(--color-red);
   border-right: none; /* ingen højre kant – rammen "fortsætter" ud af skærmen */
 }
 
-.scan-frame .card-icon {
-  width: 52px;
-  height: 52px;
-}
 
 /* ===== Kort ===== */
 .card-map {
-  border: 6px solid var(--color-petrol);
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  min-height: 200px;
+  padding: 16px; /* afstanden fra kanten til rammen – samme som på velkomstbilledet */
+  background-size: cover;     /* kortbilledet fylder hele boksen */
+  background-position: center;
+  color: #fff; /* hvid tekst på det mørke lag */
+  text-decoration: none;
 }
+
+/* Smal ramme i venstre side, ligesom på velkomstbilledet */
+.map-frame {
+  align-self: stretch; /* rammen går fra top til bund */
+  width: 30%; /* smal ramme – kun til pynt */
+  border: 5px solid var(--color-yellow);
+}
+
+/* Højre halvdel: teksten */
+.map-text .map-button {
+  width: auto;
+  padding: 6px 14px; /* lavere end "Åbn scanner" – det er hele boksen, man trykker på, så knappen må gerne være lille */
+  font-size: 16px;
+  border: none;
+  background: var(--color-yellow);
+  color: var(--color-text); /* sort tekst på gul – høj kontrast */
+}
+
+.map-text .card-icon {
+  filter: invert(1); /* vender det sorte ikon til hvidt */
+}
+
+.map-text {
+  flex: 1; /* teksten fylder resten af pladsen */
+  display: flex;
+  flex-direction: column;
+  align-items: center; /* ikon og tekst i midten */
+  text-align: center;
+}
+
 
 /* ===== Knap ===== */
 .button {
