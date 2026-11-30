@@ -1,7 +1,7 @@
 <template>
   <section class="home">
     <!-- Velkomst: billede som baggrund med en limegrøn ramme langs kanten, tekst i midten af rammen -->
-    <div class="welcome" :style="{ backgroundImage: 'url(' + welcomeImage + ')' }">
+    <div class="welcome">
       <div class="welcome-text">
         <h1>Velkommen til SMK</h1>
         <p>Oplev museet på din egen måde.</p>
@@ -9,7 +9,7 @@
     </div>
 
     <!-- Scan QR: tekst til venstre, SMK-ramme med QR-ikon til højre, der går ud over kanten -->
-    <div class="card card-scan">
+    <div class="card-scan">
       <h2>Scan et værk</h2>
       <p>Læs om værket og se hvor du er.</p>
       <router-link to="/scan" class="button">Åbn scanner</router-link>
@@ -22,7 +22,7 @@
     <h2>Find rundt på SMK</h2>
 
     <!-- Kort: kortbillede som baggrund, smal ramme til pynt til venstre, ikon og tekst til højre. Hele boksen er et link -->
-    <router-link to="/kort" class="card-map" :style="{ backgroundImage: mapBackground }">
+    <router-link to="/kort" class="card-map">
       <span class="map-frame"></span>
       <div class="map-text">
         <img :src="mapIcon" alt="" class="card-icon" />
@@ -41,19 +41,11 @@
 <script>
 import qrIcon from '../assets/icons/qr-icon.svg'
 import mapIcon from '../assets/icons/map-icon.svg'
-import welcomeImage from '../assets/img/smk-baggrundsbillede-3.jpg'
-import mapImage from '../assets/img/map-placeholder.png' // midlertidigt billede, indtil kortet er lavet
 
 export default {
   name: 'HomeView',
   data() {
-    return { qrIcon, mapIcon, welcomeImage, mapImage }
-  },
-  computed: {
-    // Et mørkt, halvgennemsigtigt natblåt lag (SMK-farve) lægges over kortet, så teksten kan læses
-    mapBackground() {
-      return 'linear-gradient(rgba(61, 56, 98, 0.88), rgba(61, 56, 98, 0.88)), url(' + this.mapImage + ')'
-    },
+    return { qrIcon, mapIcon }
   },
 }
 </script>
@@ -72,11 +64,26 @@ export default {
   margin: 0;
 }
 
+.card-icon {
+  width: 40px;
+  height: 40px;
+}
+
+/* Fælles for begge knapper – farven sættes længere nede ved hver boks */
+.button {
+  margin-top: 8px;
+  padding: 10px 16px;
+  font-size: 16px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
 /* ===== Velkomst ===== */
 .welcome {
   display: flex;
   min-height: 230px;
   padding: 16px; /* afstanden fra billedets kant til rammen – ens hele vejen rundt */
+  background-image: url('../assets/img/smk-baggrundsbillede-3.jpg');
   background-size: cover;     /* billedet fylder hele boksen */
   background-position: center;
 }
@@ -93,44 +100,26 @@ export default {
   text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8); /* mørk skygge bag teksten, så den kan læses oven på billedet */
 }
 
-/* ===== Fælles for de to bokse ===== */
-.card {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-  padding: 24px;
-  text-align: center;
-  color: inherit;
-  text-decoration: none;
-}
-
-.card p,
-.map-text p {
-  text-wrap: balance; /* fordeler teksten, så linjerne bliver omtrent lige lange */
-}
-
-.card-icon {
-  width: 40px;
-  height: 40px;
-}
-
 /* ===== Scan ===== */
 .card-scan {
   position: relative;      /* så rammen kan placeres i forhold til boksen */
+  display: flex;
+  flex-direction: column;
   align-items: flex-start; /* teksten står til venstre */
-  text-align: left;
+  gap: 8px;
+  padding: 24px;
   padding-right: 40%;      /* plads til rammen i højre side */
   background: var(--color-lavender);
 }
 
+.card-scan p,
+.map-text p {
+  text-wrap: balance; /* fordeler teksten, så linjerne bliver omtrent lige lange */
+}
+
 .card-scan .button {
-  width: auto;
-  padding: 10px 16px; /* mindre knap end standard */
-  font-size: 16px;    /* lidt mindre tekst – knappen er stadig 44px høj, så den er nem at trykke på */
-  border: none;       /* ingen ramme – knappen er fyldt, så rammen fylder bare ekstra */
-  background: var(--color-red); /* fyldt knap */
-  color: #fff;                  /* hvid tekst på den røde baggrund */
+  background: var(--color-red);
+  color: #fff; /* hvid tekst på den røde knap */
 }
 
 /* Rammen i højre side. right: -20px får den til at gå ud over boksen og helt ud til skærmens kant */
@@ -149,7 +138,6 @@ export default {
   border-right: none; /* ingen højre kant – rammen "fortsætter" ud af skærmen */
 }
 
-
 /* ===== Kort ===== */
 .card-map {
   display: flex;
@@ -157,6 +145,10 @@ export default {
   gap: 20px;
   min-height: 200px;
   padding: 16px; /* afstanden fra kanten til rammen – samme som på velkomstbilledet */
+  /* Et mørkt, halvgennemsigtigt natblåt lag lægges over kortbilledet, så teksten kan læses */
+  background-image:
+    linear-gradient(rgba(61, 56, 98, 0.88), rgba(61, 56, 98, 0.88)),
+    url('../assets/img/map-placeholder.png'); /* midlertidigt billede, indtil kortet er lavet */
   background-size: cover;     /* kortbilledet fylder hele boksen */
   background-position: center;
   color: #fff; /* hvid tekst på det mørke lag */
@@ -170,20 +162,7 @@ export default {
   border: 5px solid var(--color-yellow);
 }
 
-/* Højre halvdel: teksten */
-.map-text .map-button {
-  width: auto;
-  padding: 6px 14px; /* lavere end "Åbn scanner" – det er hele boksen, man trykker på, så knappen må gerne være lille */
-  font-size: 16px;
-  border: none;
-  background: var(--color-yellow);
-  color: var(--color-text); /* sort tekst på gul – høj kontrast */
-}
-
-.map-text .card-icon {
-  filter: invert(1); /* vender det sorte ikon til hvidt */
-}
-
+/* Højre side: ikon og tekst */
 .map-text {
   flex: 1; /* teksten fylder resten af pladsen */
   display: flex;
@@ -192,16 +171,14 @@ export default {
   text-align: center;
 }
 
+.map-text .card-icon {
+  filter: invert(1); /* vender det sorte ikon til hvidt */
+}
 
-/* ===== Knap ===== */
-.button {
-  margin-top: 8px;
-  padding: 12px 24px;
-  width: 100%;
-  border: 5px solid var(--color-text); /* kun en ramme, ingen fyld – samme tykkelse som velkomstrammen */
-  color: var(--color-text);
-  font-weight: 700;
-  text-decoration: none;
+.map-button {
+  padding: 6px 14px; /* lavere end "Åbn scanner" – det er hele boksen, man trykker på */
+  background: var(--color-yellow);
+  color: var(--color-text); /* sort tekst på gul – høj kontrast */
 }
 
 /* ===== Søgefelt ===== */

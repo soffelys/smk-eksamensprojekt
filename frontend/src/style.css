@@ -7,18 +7,6 @@
 }
 @font-face {
   font-family: 'Hill SMK';
-  src: url('./assets/fonts/HillSMKNormal-Italic.woff2') format('woff2');
-  font-weight: 400;
-  font-style: italic;
-}
-@font-face {
-  font-family: 'Hill SMK';
-  src: url('./assets/fonts/HillSMKNormal-DemiBold.woff2') format('woff2');
-  font-weight: 600;
-  font-style: normal;
-}
-@font-face {
-  font-family: 'Hill SMK';
   src: url('./assets/fonts/HillSMKNormal-Bold.woff2') format('woff2');
   font-weight: 700;
   font-style: normal;
@@ -44,19 +32,10 @@
   --font-heading: 'Hill SMK Condensed', sans-serif;
   --color-text: #000;
   --color-background: #fff;
-  --color-orange: #ff4f00;   /* bud på SMK's orange-røde – ret til den rigtige */
   --color-lavender: #c5ccff; /* bud på SMK's lyse lavendel – ret til den rigtige */
   --color-yellow: #ffee00;   /* SMK's gule fra paletten */
-  --color-magenta: #f230e6;  /* SMK's magenta fra paletten */
   --color-lime: #d6ffb0;     /* SMK's lyse limegrønne fra paletten */
-  --color-cream: #fff2b3;    /* SMK's lyse cremegule fra paletten */
-  --color-apricot: #ffb86b;  /* SMK's abrikos fra paletten */
-  --color-burgundy: #6b1336; /* SMK's mørke bordeaux fra paletten */
-  --color-petrol: #2f5a5e;   /* SMK's mørke petroleum fra paletten */
-  --color-pink: #ff8cc6;     /* SMK's lyserøde fra paletten */
   --color-red: #b3121f;      /* SMK's dybe røde fra paletten */
-  --color-violet: #c200c2;   /* SMK's lilla-magenta fra paletten */
-  --color-navy: #3d3862;     /* SMK's mørke natblå fra paletten */
 }
 
 /* ===== Grundlæggende ===== */
