@@ -36,8 +36,9 @@ export default {
 }
 
 .title {
+  font-family: var(--font-heading);
   font-size: 44px;
-  font-weight: 700;
+  font-weight: 900;
   line-height: 0.8;
 }
 </style>

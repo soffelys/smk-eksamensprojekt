@@ -24,11 +24,32 @@
   font-style: normal;
 }
 
+/* Overskrift-font */
+@font-face {
+  font-family: 'Hill SMK Condensed';
+  src: url('./assets/fonts/HillSMKCondensed-Black.woff2') format('woff2');
+  font-weight: 900;
+  font-style: normal;
+}
+
 /* ===== Fælles værdier – ret her, så ændres det overalt ===== */
 :root {
   --font: 'Hill SMK', sans-serif;
+  --font-heading: 'Hill SMK Condensed', sans-serif;
   --color-text: #000;
   --color-background: #fff;
+  --color-orange: #ff4f00;   /* bud på SMK's orange-røde – ret til den rigtige */
+  --color-lavender: #c5ccff; /* bud på SMK's lyse lavendel – ret til den rigtige */
+  --color-yellow: #ffee00;   /* SMK's gule fra paletten */
+  --color-magenta: #f230e6;  /* SMK's magenta fra paletten */
+  --color-lime: #d6ffb0;     /* SMK's lyse limegrønne fra paletten */
+  --color-cream: #fff2b3;    /* SMK's lyse cremegule fra paletten */
+  --color-apricot: #ffb86b;  /* SMK's abrikos fra paletten */
+  --color-burgundy: #6b1336; /* SMK's mørke bordeaux fra paletten */
+  --color-petrol: #2f5a5e;   /* SMK's mørke petroleum fra paletten */
+  --color-pink: #ff8cc6;     /* SMK's lyserøde fra paletten */
+  --color-red: #b3121f;      /* SMK's dybe røde fra paletten */
+  --color-violet: #c200c2;   /* SMK's lilla-magenta fra paletten */
 }
 
 /* ===== Grundlæggende ===== */
@@ -46,25 +67,29 @@ body {
 }
 
 /* ===== Overskrifter ===== */
+h1,
+h2,
+h3 {
+  font-family: var(--font-heading);
+  font-weight: 900;
+}
+
 h1 {
   font-size: 32px;
-  font-weight: 700;
   line-height: 1.2;
 }
 
 h2 {
   font-size: 24px;
-  font-weight: 700;
   line-height: 1.2;
 }
 
 h3 {
   font-size: 20px;
-  font-weight: 600;
   line-height: 1.3;
 }
 
 /* ===== Indhold ===== */
 main {
-  padding: 0 20px;
+  padding: 0 20px 100px; /* plads i bunden, så menuen ikke dækker indhold */
 }
