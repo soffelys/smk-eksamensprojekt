@@ -180,12 +180,4 @@ export default {
   background: var(--color-yellow);
   color: var(--color-text); /* sort tekst på gul – høj kontrast */
 }
-
-/* ===== Søgefelt ===== */
-.search {
-  padding: 14px 16px;
-  border: 3px solid var(--color-text);
-  font-family: inherit;
-  font-size: 18px;
-}
 </style>

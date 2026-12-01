@@ -79,3 +79,15 @@ h3 {
 main {
   padding: 0 20px 100px; /* plads i bunden, så menuen ikke dækker indhold */
 }
+
+/* ===== Søgefelt (bruges på flere sider) ===== */
+.search {
+  padding: 14px 16px;
+  padding-left: 52px; /* plads til søge-ikonet i venstre side */
+  border: 3px solid var(--color-text);
+  /* Søge-ikonet sættes ind som baggrundsbillede, 16px fra venstre kant og i midten lodret */
+  background: url('./assets/icons/search-icon.svg') no-repeat 16px center;
+  background-size: 24px;
+  font-family: inherit;
+  font-size: 18px;
+}
