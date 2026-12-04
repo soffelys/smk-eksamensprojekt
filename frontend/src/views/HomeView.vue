@@ -148,7 +148,7 @@ export default {
   /* Et mørkt, halvgennemsigtigt natblåt lag lægges over kortbilledet, så teksten kan læses */
   background-image:
     linear-gradient(rgba(61, 56, 98, 0.88), rgba(61, 56, 98, 0.88)),
-    url('../assets/img/map-placeholder.png'); /* midlertidigt billede, indtil kortet er lavet */
+    url('../assets/img/kort-baggrund.png'); /* billede af vores eget kort (taget fra /kort/museum) */
   background-size: cover;     /* kortbilledet fylder hele boksen */
   background-position: center;
   color: #fff; /* hvid tekst på det mørke lag */
