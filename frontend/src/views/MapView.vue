@@ -2,7 +2,6 @@
   <section class="map-page">
     <h1>Find rundt på SMK</h1>
 
-    <!-- Stor boks med kortbillede. Hele boksen er et link til det rigtige kort -->
     <router-link to="/kort/museum" class="map-preview">
       <div class="map-preview-text">
         <img :src="mapIcon" alt="" class="map-icon" />
@@ -11,16 +10,17 @@
       </div>
     </router-link>
 
-    <!-- Søgefelt (virker ikke endnu) -->
-    <input type="search" class="search" placeholder="Søg efter værk eller rum" />
+    <SearchBox />
   </section>
 </template>
 
 <script>
 import mapIcon from '../assets/icons/map-icon.svg'
+import SearchBox from '../components/SearchBox.vue'
 
 export default {
   name: 'MapView',
+  components: { SearchBox },
   data() {
     return { mapIcon }
   },
@@ -45,21 +45,19 @@ export default {
   text-align: center;
 }
 
-/* Kortbilledet som baggrund med et mørkt lag over, så teksten kan læses – ligesom på forsiden */
 .map-preview {
   display: flex;
-  min-height: 55vh; /* 55% af skærmens højde – boksen bliver højere på høje skærme, så der ikke er tomt i bunden */
-  padding: 16px; /* afstanden fra kanten til rammen */
+  min-height: 55vh;
+  padding: 16px;
   background-image:
     linear-gradient(rgba(61, 56, 98, 0.88), rgba(61, 56, 98, 0.88)),
-    url('../assets/img/kort-baggrund.png'); /* billede af vores eget kort (taget fra /kort/museum) */
+    url('../assets/img/kort-baggrund.png');
   background-size: cover;
   background-position: center;
   color: #fff;
-  text-decoration: none; /* ingen understregning, selvom det er et link */
+  text-decoration: none;
 }
 
-/* Gul ramme langs kanten med teksten i midten – samme idé som velkomstboksen */
 .map-preview-text {
   flex: 1;
   display: flex;
@@ -74,6 +72,6 @@ export default {
 .map-icon {
   width: 48px;
   height: 48px;
-  filter: invert(1); /* vender det sorte ikon til hvidt */
+  filter: invert(1);
 }
 </style>

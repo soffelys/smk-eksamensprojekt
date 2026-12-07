@@ -4,7 +4,6 @@
 
     <p v-if="error" class="error">{{ error }}</p>
 
-    <!-- Formular: opret nyt værk, eller ret det værk, man har trykket "Ret" på -->
     <form ref="artworkForm" class="admin-form" @submit.prevent="saveArtwork">
       <h2>{{ editingArtworkId ? 'Ret værk' : 'Nyt værk' }}</h2>
       <label>
@@ -37,7 +36,6 @@
       </div>
     </form>
 
-    <!-- Liste over alle værker -->
     <h2>Alle værker ({{ artworks.length }})</h2>
     <ul class="admin-list">
       <li v-for="artwork in artworks" :key="artwork.id">
@@ -53,7 +51,6 @@
       </li>
     </ul>
 
-    <!-- Formular: opret ny kunstner, eller ret den kunstner, man har trykket "Ret" på -->
     <form ref="artistForm" class="admin-form" @submit.prevent="saveArtist">
       <h2>{{ editingArtistId ? 'Ret kunstner' : 'Ny kunstner' }}</h2>
       <label>
@@ -66,7 +63,6 @@
       </div>
     </form>
 
-    <!-- Liste over alle kunstnere -->
     <h2>Alle kunstnere ({{ artists.length }})</h2>
     <ul class="admin-list">
       <li v-for="artist in artists" :key="artist.id">
@@ -89,14 +85,13 @@ export default {
   data() {
     return {
       artworkForm: { title: '', artwork_year: '', artist_id: '', room_id: '' },
-      editingArtworkId: null, // id på det værk, der rettes – null betyder "nyt værk"
+      editingArtworkId: null, // null = nyt værk
       artistName: '',
-      editingArtistId: null,  // id på den kunstner, der rettes – null betyder "ny kunstner"
+      editingArtistId: null,  // null = ny kunstner
       error: '',
     }
   },
   computed: {
-    // Henter listerne fra Pinia-storen, så de kan bruges i template som this.artworks osv.
     ...mapState(useMuseumStore, ['artworks', 'artists', 'rooms']),
   },
   async mounted() {
@@ -109,14 +104,13 @@ export default {
     }
   },
   methods: {
-    // Henter funktionerne fra Pinia-storen, så de kan kaldes som this.addArtwork() osv.
     ...mapActions(useMuseumStore, [
       'loadArtworks', 'addArtwork', 'updateArtwork', 'deleteArtwork',
       'loadArtists', 'addArtist', 'updateArtist', 'deleteArtist',
       'loadRooms',
     ]),
 
-    // ===== Værker =====
+    // Værker
     async saveArtwork() {
       if (this.editingArtworkId) {
         await this.updateArtwork(this.editingArtworkId, this.artworkForm)
@@ -125,7 +119,6 @@ export default {
       }
       this.resetArtworkForm()
     },
-    // Fyld formularen med værket, så det kan rettes
     editArtwork(artwork) {
       this.editingArtworkId = artwork.id
       this.artworkForm = {
@@ -146,7 +139,7 @@ export default {
       this.editingArtworkId = null
     },
 
-    // ===== Kunstnere =====
+    // Kunstnere
     async saveArtist() {
       if (this.editingArtistId) {
         await this.updateArtist(this.editingArtistId, this.artistName)
@@ -163,7 +156,7 @@ export default {
     async removeArtist(artist) {
       if (!confirm('Vil du slette "' + artist.name + '"?')) return
       const message = await this.deleteArtist(artist.id)
-      if (message) alert(message) // fx "Kunstneren har værker ..."
+      if (message) alert(message)
     },
     resetArtistForm() {
       this.artistName = ''

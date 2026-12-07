@@ -25,7 +25,7 @@ export default {
 
 .logo-link {
   display: flex;
-  align-items: flex-end; /* logo og "Guide" står på samme linje i bunden */
+  align-items: flex-end;
   gap: 10px;
   color: inherit;
   text-decoration: none;

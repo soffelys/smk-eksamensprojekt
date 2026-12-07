@@ -1,11 +1,8 @@
-// Pinia-store med museets data fra databasen: værker, kunstnere og rum.
-// Både kortet og admin-siden bruger storen, så al snak med backenden ligger ét sted.
+// Al kommunikation med backenden ligger her, så kortet og admin-siden deler de samme data
 import { defineStore } from 'pinia'
 
-// Adressen på vores Express-server (backend/src/server.js)
 const apiUrl = 'http://localhost:3000/api'
 
-// Hjælper til POST og PUT – sender data som JSON til serveren
 function sendJson(url, method, data) {
   return fetch(url, {
     method: method,
@@ -15,7 +12,6 @@ function sendJson(url, method, data) {
 }
 
 export const useMuseumStore = defineStore('museum', {
-  // state er ligesom data() i en komponent
   state() {
     return {
       artworks: [],
@@ -24,9 +20,8 @@ export const useMuseumStore = defineStore('museum', {
     }
   },
 
-  // actions er ligesom methods i en komponent
   actions: {
-    // ===== Værker =====
+    // Værker
     async loadArtworks() {
       const response = await fetch(apiUrl + '/artworks')
       this.artworks = await response.json()
@@ -44,7 +39,7 @@ export const useMuseumStore = defineStore('museum', {
       await this.loadArtworks()
     },
 
-    // ===== Kunstnere =====
+    // Kunstnere
     async loadArtists() {
       const response = await fetch(apiUrl + '/artists')
       this.artists = await response.json()
@@ -56,9 +51,9 @@ export const useMuseumStore = defineStore('museum', {
     async updateArtist(id, name) {
       await sendJson(apiUrl + '/artists/' + id, 'PUT', { name: name })
       await this.loadArtists()
-      await this.loadArtworks() // så det nye navn også vises ved værkerne
+      await this.loadArtworks()
     },
-    // Giver serverens besked tilbage, hvis kunstneren ikke kan slettes (fordi den har værker)
+    // Returnerer serverens fejlbesked, hvis kunstneren har værker
     async deleteArtist(id) {
       const response = await fetch(apiUrl + '/artists/' + id, { method: 'DELETE' })
       const data = await response.json()
@@ -66,7 +61,7 @@ export const useMuseumStore = defineStore('museum', {
       await this.loadArtists()
     },
 
-    // ===== Rum =====
+    // Rum
     async loadRooms() {
       const response = await fetch(apiUrl + '/rooms')
       this.rooms = await response.json()

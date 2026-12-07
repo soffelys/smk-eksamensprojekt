@@ -1,28 +1,21 @@
--- Database til SMK Guide.
--- Kør hele filen i MySQL Workbench (lynet-knappen), så laves databasen, tabellerne og nogle start-data.
---
--- Databasen er normaliseret til 3 tabeller:
---   artists  – kunstnerne (hver kunstner står kun ét sted)
---   rooms    – museets rum og deres etage
---   artworks – værkerne. De peger på en kunstner og et rum med en fremmednøgle (FOREIGN KEY)
+-- Database til SMK Guide: artists, rooms og artworks
 
 CREATE DATABASE smk_guide;
 USE smk_guide;
 
--- Kunstnere
 CREATE TABLE artists (
   id INT AUTO_INCREMENT PRIMARY KEY,
   name VARCHAR(255) NOT NULL
 );
 
--- Rum. "room_number" er nummeret fra kortet (fx '101' eller '208B') – derfor VARCHAR og ikke INT
+-- room_number er VARCHAR, fordi nogle rum hedder fx '208B'
 CREATE TABLE rooms (
   id INT AUTO_INCREMENT PRIMARY KEY,
   room_number VARCHAR(10) NOT NULL,
   level INT NOT NULL
 );
 
--- Værker. artist_id og room_id peger på id'et i artists og rooms
+-- artist_id og room_id er fremmednøgler til artists og rooms
 CREATE TABLE artworks (
   id INT AUTO_INCREMENT PRIMARY KEY,
   title VARCHAR(255) NOT NULL,
@@ -33,7 +26,6 @@ CREATE TABLE artworks (
   FOREIGN KEY (room_id) REFERENCES rooms(id)
 );
 
--- Start-kunstnere (får id 1, 2, 3 ... i den rækkefølge)
 INSERT INTO artists (name) VALUES
   ('Hanne Varming'),
   ('Gert Nielsen'),
@@ -42,7 +34,7 @@ INSERT INTO artists (name) VALUES
   ('Superflex'),
   ('Nermin Durakovic');
 
--- Alle rum fra kortet (rum 101 får id 1, rum 102 får id 2 osv.)
+-- Rummene fra kortet (rum 101 = id 1)
 INSERT INTO rooms (room_number, level) VALUES
   ('101', 1), ('102', 1), ('103', 1), ('104', 1), ('105', 1), ('106', 1),
   ('107', 1), ('108', 1), ('109', 1), ('110', 1), ('112', 1), ('113', 1),
@@ -60,9 +52,7 @@ INSERT INTO rooms (room_number, level) VALUES
   ('301B', 3), ('301C', 3), ('301D', 3), ('302', 3), ('302A', 3), ('302B', 3),
   ('302C', 3);
 
--- Start-værker. artist_id og room_id er id'erne fra de to tabeller ovenfor
--- (room_id 1 = rum 101, room_id 77 = rum 301)
--- Superflex-titlen har " " om, fordi der står en apostrof (don't) inde i titlen
+-- room_id 1 = rum 101, room_id 77 = rum 301
 INSERT INTO artworks (title, artwork_year, artist_id, room_id) VALUES
   ('Lille kone', 1975, 1, 1),
   ('Torso', 1975, 2, 1),

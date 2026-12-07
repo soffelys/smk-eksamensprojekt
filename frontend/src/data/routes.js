@@ -1,11 +1,5 @@
-// Dummy-ruter fra indgangen (Forhal) til et rum. Kan senere flyttes til databasen.
-//
-// En rute har et trin pr. etage. Hvert trin har:
-//   level  – etagen
-//   text   – en kort tekst, der vises og læses højt
-//   points – de punkter, stregen går igennem: [breddegrad, længdegrad]
-//
-// Find nye punkter ved at klikke på kortet – se kommentaren i mounted() i MuseumMapView.vue
+// Dummy-ruter fra indgangen til et rum. Hvert trin er én etage:
+// level = etagen, text = teksten der vises og læses op, points = stregens punkter [breddegrad, længdegrad]
 export default [
   {
     to: '101',

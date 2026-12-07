@@ -1,10 +1,5 @@
-// Laver SMK's rum om til en fil, som kortet kan tegne med L.geoJSON().
-// Scriptet køres kun én gang (eller når OSM-dataene opdateres) – appen bruger det ikke selv.
-//
-//   Input:  scripts/smk-indoor-osm.json   (rå data fra OpenStreetMap, hentet via Overpass API)
-//   Output: public/data/smk-rum.json      (GeoJSON med bygningen og alle rum, gange og vægge)
-//
-// Kør:  node scripts/lav-rum-fil.mjs
+// Engangs-script: laver OSM-data (scripts/smk-indoor-osm.json) om til public/data/smk-rum.json, som kortet tegner
+// Kør: node scripts/lav-rum-fil.mjs
 
 import { readFile, writeFile } from 'node:fs/promises'
 
@@ -57,7 +52,6 @@ function centerOf(coords) {
   return [x / coords.length, y / coords.length]
 }
 
-// Hvilket ikon skal rummet have på kortet? Ud fra OSM's tags
 function iconFor(tags) {
   if (tags.highway === 'elevator' || tags.room === 'elevator') return 'elevator'
   if (tags.room === 'stairs' || tags.stairs === 'yes') return 'stairs'
@@ -102,17 +96,16 @@ osm.elements.forEach(function (el) {
     geometry: geometry,
     properties: {
       id: el.type + '/' + el.id,
-      kind: el.tags.indoor,                     // room, area, corridor, wall, level ...
-      ref: el.tags.ref || null,                 // rumnummer, fx "211A"
+      kind: el.tags.indoor,
+      ref: el.tags.ref || null, // rumnummer, fx "211A"
       name: el.tags['name:da'] || el.tags.name || null,
-      icon: iconFor(el.tags),                   // toilet, cafe, elevator ... eller null
+      icon: iconFor(el.tags),
       levels: parseLevels(el.tags.level),
     },
   })
 })
 
-// Sorter, så Leaflet tegner etagens omrids nederst, så gange, så rum – og vægge øverst.
-// Ellers kan fx etagens omrids ligge oven på rummene, så man ikke kan klikke på dem.
+// Sorteres, så etagens omrids ligger nederst og rummene øverst – ellers kan man ikke klikke på rummene
 const order = ['building', 'level', 'corridor', 'area', 'room', 'yes', 'wall']
 features.sort(function (a, b) { return order.indexOf(a.properties.kind) - order.indexOf(b.properties.kind) })
 

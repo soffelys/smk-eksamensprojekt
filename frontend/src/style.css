@@ -1,4 +1,4 @@
-/* ===== Fonte ===== */
+/* Fonte */
 @font-face {
   font-family: 'Hill SMK';
   src: url('./assets/fonts/HillSMKNormal-Regular.woff2') format('woff2');
@@ -12,7 +12,6 @@
   font-style: normal;
 }
 
-/* Overskrift-font: Bold (700) til overskrifter, Black (900) til "Guide" i headeren */
 @font-face {
   font-family: 'Hill SMK Condensed';
   src: url('./assets/fonts/HillSMKCondensed-Bold.woff2') format('woff2');
@@ -26,20 +25,20 @@
   font-style: normal;
 }
 
-/* ===== Fælles værdier – ret her, så ændres det overalt ===== */
+/* Fælles værdier */
 :root {
   --font: 'Hill SMK', sans-serif;
   --font-heading: 'Hill SMK Condensed', sans-serif;
   --color-text: #000;
   --color-background: #fff;
-  --color-lavender: #c5ccff; /* bud på SMK's lyse lavendel – ret til den rigtige */
-  --color-yellow: #ffee00;   /* SMK's gule fra paletten */
-  --color-lime: #d6ffb0;     /* SMK's lyse limegrønne fra paletten */
-  --color-red: #b3121f;      /* SMK's dybe røde fra paletten */
-  --color-navy: #3d3862;     /* SMK's mørke natblå fra paletten */
+  --color-lavender: #c5ccff; /* gæt – ret til SMK's rigtige lavendel */
+  --color-yellow: #ffee00;
+  --color-lime: #d6ffb0;
+  --color-red: #b3121f;
+  --color-navy: #3d3862;
 }
 
-/* ===== Grundlæggende ===== */
+/* Grundlæggende */
 * {
   box-sizing: border-box;
 }
@@ -53,7 +52,7 @@ body {
   background: var(--color-background);
 }
 
-/* ===== Overskrifter ===== */
+/* Overskrifter */
 h1,
 h2,
 h3 {
@@ -67,7 +66,7 @@ h1 {
 }
 
 h2 {
-  font-size: 26px; /* alle sektionsoverskrifter har samme størrelse */
+  font-size: 26px;
   line-height: 1.2;
 }
 
@@ -76,17 +75,16 @@ h3 {
   line-height: 1.3;
 }
 
-/* ===== Indhold ===== */
+/* Indhold */
 main {
   padding: 0 20px 100px; /* plads i bunden, så menuen ikke dækker indhold */
 }
 
-/* ===== Søgefelt (bruges på flere sider) ===== */
+/* Søgefelt */
 .search {
   padding: 14px 16px;
-  padding-left: 52px; /* plads til søge-ikonet i venstre side */
+  padding-left: 52px;
   border: 3px solid var(--color-text);
-  /* Søge-ikonet sættes ind som baggrundsbillede, 16px fra venstre kant og i midten lodret */
   background: url('./assets/icons/search-icon.svg') no-repeat 16px center;
   background-size: 24px;
   font-family: inherit;

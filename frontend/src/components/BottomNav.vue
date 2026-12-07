@@ -26,7 +26,6 @@ export default {
 </script>
 
 <style scoped>
-/* Fast i bunden af skærmen, også når man scroller */
 .bottom-nav {
   position: fixed;
   bottom: 0;
@@ -35,7 +34,7 @@ export default {
   display: flex;
   justify-content: space-around;
   padding: 10px 0;
-  padding-bottom: calc(10px + env(safe-area-inset-bottom)); /* luft til iPhones "home-streg" */
+  padding-bottom: calc(10px + env(safe-area-inset-bottom)); /* plads til iPhones home-streg */
   background: var(--color-background);
   border-top: 2px solid var(--color-text);
 }
@@ -54,7 +53,6 @@ export default {
   height: 34px;
 }
 
-/* Viser hvilken side man er på */
 .router-link-exact-active {
   border-bottom-color: var(--color-text);
 }

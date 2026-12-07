@@ -8,10 +8,8 @@ const PORT = 3000
 app.use(cors())
 app.use(express.json())
 
-// ===== Værker =====
-
-// READ – hent alle værker. Åbn http://localhost:3000/api/artworks i browseren for at teste
-// JOIN henter kunstnerens navn og rummets nummer fra de andre tabeller
+// Værker
+// JOIN henter kunstnerens navn og rummets nummer
 app.get('/api/artworks', async (req, res) => {
   const [artworks] = await db.query(`
     SELECT artworks.id, artworks.title, artworks.artwork_year,
@@ -25,8 +23,7 @@ app.get('/api/artworks', async (req, res) => {
   res.json(artworks)
 })
 
-// CREATE – opret et nyt værk
-// "?" er pladsholdere – mysql2 sætter værdierne ind sikkert, så ingen kan snige SQL ind via formularen
+// "?" sendes separat til MySQL, så man ikke kan sende SQL ind via formularen (SQL injection)
 app.post('/api/artworks', async (req, res) => {
   const { title, artwork_year, artist_id, room_id } = req.body
   await db.query(
@@ -36,7 +33,6 @@ app.post('/api/artworks', async (req, res) => {
   res.json({ message: 'Værket er oprettet' })
 })
 
-// UPDATE – ret et værk. ":id" i adressen er værkets id, fx /api/artworks/3
 app.put('/api/artworks/:id', async (req, res) => {
   const { title, artwork_year, artist_id, room_id } = req.body
   await db.query(
@@ -46,36 +42,30 @@ app.put('/api/artworks/:id', async (req, res) => {
   res.json({ message: 'Værket er rettet' })
 })
 
-// DELETE – slet et værk
 app.delete('/api/artworks/:id', async (req, res) => {
   await db.query('DELETE FROM artworks WHERE id = ?', [req.params.id])
   res.json({ message: 'Værket er slettet' })
 })
 
-// ===== Kunstnere =====
-
-// READ – hent alle kunstnere (til listen på admin-siden)
+// Kunstnere
 app.get('/api/artists', async (req, res) => {
   const [artists] = await db.query('SELECT * FROM artists ORDER BY name')
   res.json(artists)
 })
 
-// CREATE – opret en ny kunstner
 app.post('/api/artists', async (req, res) => {
   const { name } = req.body
   await db.query('INSERT INTO artists (name) VALUES (?)', [name])
   res.json({ message: 'Kunstneren er oprettet' })
 })
 
-// UPDATE – ret en kunstners navn
 app.put('/api/artists/:id', async (req, res) => {
   const { name } = req.body
   await db.query('UPDATE artists SET name = ? WHERE id = ?', [name, req.params.id])
   res.json({ message: 'Kunstneren er rettet' })
 })
 
-// DELETE – slet en kunstner
-// En kunstner med værker kan ikke slettes, for så ville værkerne pege på en kunstner, der ikke findes
+// En kunstner med værker må ikke slettes, ellers peger værkerne på en kunstner, der ikke findes
 app.delete('/api/artists/:id', async (req, res) => {
   const [artworks] = await db.query('SELECT * FROM artworks WHERE artist_id = ?', [req.params.id])
   if (artworks.length > 0) {
@@ -86,9 +76,7 @@ app.delete('/api/artists/:id', async (req, res) => {
   res.json({ message: 'Kunstneren er slettet' })
 })
 
-// ===== Rum =====
-
-// READ – hent alle rum (til listen på admin-siden)
+// Rum
 app.get('/api/rooms', async (req, res) => {
   const [rooms] = await db.query('SELECT * FROM rooms ORDER BY room_number')
   res.json(rooms)
