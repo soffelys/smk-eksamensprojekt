@@ -102,7 +102,8 @@ export default {
         shop: { label: 'Butik', image: shopIcon },
         stairs: { label: 'Trappe', image: stairsIcon },
       },
-      quickButtons: ['toilet', 'cafe', 'cloakroom', 'elevator', 'shop'],
+      quickButtons: ['toilet', 'cafe', 'cloakroom', 'elevator', 'stairs', 'shop'],
+      activeIcon: null, // fx "elevator", når man har trykket på en genvejsknap – så vises kun de ikoner
     }
   },
   computed: {
@@ -206,14 +207,23 @@ export default {
             layer.bindTooltip(room.ref, { permanent: true, direction: 'center', className: 'room-label' })
           }
 
-          // Trapper og elevatorer vises kun, når man er zoomet ind
+          // Trapper og elevatorer vises kun, når man er zoomet ind.
+          // Har man trykket på en genvejsknap, vises kun den slags ikon – men så altid
           const isDetail = room.icon === 'stairs' || room.icon === 'elevator'
-          if (room.icon && (zoomedIn || !isDetail)) {
+          let showIcon = room.icon && (zoomedIn || !isDetail)
+          if (this.activeIcon) showIcon = room.icon === this.activeIcon
+
+          if (showIcon) {
+            // Trapper rykkes lidt til højre, så de ikke dækker elevatoren ved siden af
+            let anchor = [15, 15]
+            if (room.icon === 'stairs') anchor = [-3, 15]
+
             const marker = L.marker(layer.getBounds().getCenter(), {
               icon: L.divIcon({
                 className: 'facility-icon',
                 html: '<img src="' + this.icons[room.icon].image + '" alt="">',
                 iconSize: [30, 30],
+                iconAnchor: anchor,
               }),
               title: this.icons[room.icon].label,
             })
@@ -235,7 +245,17 @@ export default {
         const nextStep = this.route.steps[index + 1]
         if (step) {
           L.polyline(step.points, routeStyle).addTo(this.roomLayer)
-          L.circleMarker(step.points[0], routeStartStyle).addTo(this.roomLayer)
+          const start = L.circleMarker(step.points[0], routeStartStyle)
+          if (index === 0) {
+            start.bindTooltip('Start', { permanent: true, direction: 'top', className: 'here-label' })
+          }
+          start.addTo(this.roomLayer)
+        }
+        // Sidste etage: vis "Slut" for enden af stregen
+        if (step && !nextStep) {
+          L.circleMarker(step.points[step.points.length - 1], routeStartStyle)
+            .bindTooltip('Slut', { permanent: true, direction: 'top', className: 'here-label' })
+            .addTo(this.roomLayer)
         }
         // Skilt for enden af stregen, fx "↑ Etage 2". Tryk på det for at se næste etage
         if (step && nextStep) {
@@ -262,6 +282,8 @@ export default {
     },
 
     selectRoom(feature) {
+      // Trykker man på noget andet end det valgte ikon, vises alle ikoner igen
+      if (feature.properties.icon !== this.activeIcon) this.activeIcon = null
       this.selectedRoom = feature.properties
       this.route = null
       this.drawLevel()
@@ -298,6 +320,7 @@ export default {
       if (!found.properties.levels.includes(this.level)) {
         this.level = found.properties.levels[0]
       }
+      this.activeIcon = name
       this.selectRoom(found)
     },
 
@@ -305,6 +328,13 @@ export default {
       this.level = l
       if (this.route) {
         this.drawLevel() // under en rute: bliv på ruten og vis bare den anden etage
+      } else if (this.activeIcon) {
+        // Har man valgt fx elevator, vises elevatoren på den nye etage
+        const found = this.rooms.features.find((feature) => {
+          return feature.properties.icon === this.activeIcon && feature.properties.levels.includes(l)
+        })
+        if (found) this.selectRoom(found)
+        else this.closeRoom()
       } else {
         this.closeRoom()
       }
@@ -313,6 +343,7 @@ export default {
     closeRoom() {
       this.selectedRoom = null
       this.route = null
+      this.activeIcon = null
       this.drawLevel()
     },
   },
@@ -460,11 +491,12 @@ export default {
   bottom: 28px; /* over Leaflets tekst i bunden */
   z-index: 1000;
   display: flex;
+  flex-wrap: wrap; /* 6 knapper kan ikke være på én linje på en telefon – så bliver det 2 rækker med 3 */
   gap: 6px;
 }
 
 .quick-button {
-  flex: 1;
+  flex: 1 1 30%;
   display: flex;
   flex-direction: column;
   align-items: center;

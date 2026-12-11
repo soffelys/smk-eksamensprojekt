@@ -36,8 +36,8 @@ export default [
       },
       {
         level: 3,
-        text: 'Gå til venstre ind i rum 301.',
-        points: [[55.68902, 12.57863], [55.68898, 12.57850], [55.68895, 12.57829]],
+        text: 'Gå ned ad gangen og til venstre ind i rum 301.',
+        points: [[55.68902, 12.57863], [55.68899, 12.57862], [55.68898, 12.57854], [55.68892, 12.57850]],
       },
     ],
   },

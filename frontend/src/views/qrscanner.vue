@@ -45,6 +45,9 @@ export default {
             this.scanResult = result.getText()
             this.isScanning = false
             this.scannerControls?.stop()
+            // QR-koden kan være et helt link (.../kort/museum/101) eller bare "101" – vi tager det sidste stykke
+            const room = this.scanResult.split('/').pop()
+            this.$router.push('/kort/museum/' + room)
           },
         )
 

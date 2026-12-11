@@ -17,7 +17,7 @@
       </span>
     </div>
 
-    <h2>Find rundt på SMK</h2>
+    <h2 class="section-title">Find rundt på SMK</h2>
 
     <router-link to="/kort" class="card-map">
       <span class="map-frame"></span>
@@ -60,6 +60,12 @@ export default {
 .home h2,
 .home p {
   margin: 0;
+}
+
+/* Testperson kunne ikke se "i" i "Find" – større skrift og lidt luft hjælper */
+.section-title {
+  font-size: 32px;
+  letter-spacing: 0.02em;
 }
 
 .card-icon {
